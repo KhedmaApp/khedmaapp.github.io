@@ -1,0 +1,10 @@
+:root{--cream:#F9F6EF;--teal:#2B5C59;--ink:#212A2F;--muted:#6B7378;--line:#E4DED0;--coral:#DE7E66}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+main,header,footer{max-width:42rem;margin:0 auto;padding:1rem 1.25rem}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+header a.brand{font-weight:700;color:var(--teal);text-decoration:none;font-size:1.25rem}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1rem}
+a{color:var(--teal)}h1{font-size:1.75rem;margin:1rem 0 .5rem}h2{font-size:1.15rem;margin:1.5rem 0 .25rem;color:var(--teal)}
+.banner{background:#F7DDD3;border:1px solid var(--coral);border-radius:12px;padding:.75rem 1rem;margin:1rem 0}
+.todo{background:#FFF1C2;padding:0 .35rem;border-radius:4px;font-weight:700}
+footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:2rem}
