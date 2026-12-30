@@ -1,0 +1,37 @@
+*{box-sizing:border-box}
+body{margin:0;background:#F9F6EF}
+html{scroll-behavior:smooth}
+
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.lift{transition:transform .25s ease,box-shadow .25s ease}
+.lift:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(33,42,47,.12)}
+.nl{transition:background .2s ease,color .2s ease}.nl:hover{background:#E3EEEC;color:#2B5C59}
+.btn{transition:transform .2s ease,box-shadow .2s ease}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(43,92,89,.28)}
+details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
+details[open] .cv{transform:rotate(180deg)}
+.fl{animation:fl 5s ease-in-out infinite}.fl2{animation:fl 6s ease-in-out infinite reverse}
+.tp{stroke-dasharray:26}.tph{stroke-dasharray:26;animation:draw .9s ease .7s both}
+.rv{transition:opacity .7s ease var(--d,0s),transform .7s ease var(--d,0s)}
+.rv0{opacity:0;transform:translateY(30px)}.rv0.rvin{opacity:1;transform:none}
+.rv0 .tp{stroke-dashoffset:26}.rv0.rvin .tp{stroke-dashoffset:0;transition:stroke-dashoffset .6s ease calc(var(--d,0s) + .45s)}
+.hr{animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion: reduce){.fl,.fl2,.hr,.tph{animation:none}.rv,.rv .tp{transition:none}.lift,.btn,.nl{transition:none}}
+[data-s="1"] .s1{opacity:1;transform:none}[data-s="1"] .t1{background:#fff;box-shadow:0 12px 30px rgba(33,42,47,.1);opacity:1}[data-s="2"] .s2{opacity:1;transform:none}[data-s="2"] .t2{background:#fff;box-shadow:0 12px 30px rgba(33,42,47,.1);opacity:1}[data-s="2"] .t1 .bd{background:#2B5C59}[data-s="2"] .t1 .tkp{stroke-dashoffset:0}[data-s="3"] .s3{opacity:1;transform:none}[data-s="3"] .t3{background:#fff;box-shadow:0 12px 30px rgba(33,42,47,.1);opacity:1}[data-s="3"] .t1 .bd{background:#2B5C59}[data-s="3"] .t1 .tkp{stroke-dashoffset:0}[data-s="3"] .t2 .bd{background:#2B5C59}[data-s="3"] .t2 .tkp{stroke-dashoffset:0}[data-s="4"] .s4{opacity:1;transform:none}[data-s="4"] .t4{background:#fff;box-shadow:0 12px 30px rgba(33,42,47,.1);opacity:1}[data-s="4"] .t1 .bd{background:#2B5C59}[data-s="4"] .t1 .tkp{stroke-dashoffset:0}[data-s="4"] .t2 .bd{background:#2B5C59}[data-s="4"] .t2 .tkp{stroke-dashoffset:0}[data-s="4"] .t3 .bd{background:#2B5C59}[data-s="4"] .t3 .tkp{stroke-dashoffset:0}[data-s="4"] .t4 .bd{background:#2B5C59}[data-s="4"] .t4 .tkp{stroke-dashoffset:0}
+.sc{position:absolute;inset:0;padding:22px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s ease}
+.st{opacity:.45;transition:all .4s ease}.bd{transition:background .4s ease}.tkp{stroke-dasharray:26;stroke-dashoffset:26;transition:stroke-dashoffset .5s ease .15s}
+.bt{stroke-dasharray:30;stroke-dashoffset:30}[data-s="4"] .s4 .bt{animation:draw3 .8s ease .35s both}@keyframes draw3{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+.hw{display:inline-block;animation:rise .9s ease both}.fcard{transition:transform .9s cubic-bezier(.3,.8,.3,1)}
+.tb{cursor:pointer}input[type=range]{accent-color:#DE7E66}
+@media (prefers-reduced-motion: reduce){.sc,.st,.fcard{transition:none}.hw{animation:none}[data-s="4"] .s4 .bt{animation:none;stroke-dashoffset:0}}
+.todo{background:#FFF1C2;color:#212A2F;padding:2px 8px;border-radius:6px;font-weight:700}
+.nojs [data-flip]{display:none}
+.chip{font:inherit;font-size:13px;padding:8px 12px;border-radius:50px;border:1.5px solid #E4DED0;background:#fff;color:#212A2F;min-height:36px;cursor:pointer}
+.chip.bk{color:#5E676C;text-decoration:line-through}.chip.on{background:#2B5C59;border-color:#2B5C59;color:#fff}
+.fcard.flipped{transform:rotateY(180deg)}
+.hero-h1{font-size:88px}.bigword{font-size:200px}
+@media (max-width:640px){.hero-h1{font-size:46px!important;letter-spacing:0!important}.bigword{font-size:90px!important}h2{font-size:30px!important}h1{font-size:38px!important}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
