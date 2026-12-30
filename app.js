@@ -81,6 +81,22 @@
       });
     }
 
+    // The phone menu: a burger that opens the page links. Without this script the links stay in one scrollable row (see style.css).
+    var burger = one('.burger');
+    var menu = document.getElementById('mn');
+    if (burger && menu) {
+      var setMenu = function (open) {
+        menu.classList.toggle('open', open);
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      burger.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+      menu.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) { setMenu(false); } });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); } });
+      document.addEventListener('click', function (e) {
+        if (menu.classList.contains('open') && !menu.contains(e.target) && !burger.contains(e.target)) { setMenu(false); }
+      });
+    }
+
     // From here on it is scroll motion: skipped when the visitor asked for less motion, or when the page does not scroll.
     if (reduce || doc.scrollHeight - window.innerHeight < 300) { return; }
 
@@ -92,32 +108,64 @@
     });
 
     var story = document.getElementById('story');
-    if (story) { story.style.height = '2300px'; }
     var bar = one('[data-progress]');
     var marq = one('[data-marquee]');
     var diary = document.getElementById('diary');
     var dyb = all('[data-dyb]');
     var dyt = all('[data-dyt]');
-    var ticking = false;
-    function update() {
-      ticking = false;
-      var h = doc.scrollHeight - window.innerHeight;
-      var y = window.pageYOffset || doc.scrollTop || 0;
-      if (bar) { bar.style.width = (h > 0 ? 100 * y / h : 0) + '%'; }
-      if (marq) { marq.style.transform = 'translateX(' + (-y * 0.5 - 300) + 'px)'; }
+
+    // Measured once (and again on resize or rotation), so a scroll frame reads no layout at all: it only does arithmetic on the scroll position.
+    var m = { vh: 0, docH: 0, sTop: 0, sH: 0, dTop: 0, dH: 0 };
+    var measure = function () {
+      var y0 = window.pageYOffset || doc.scrollTop || 0;
+      m.vh = window.innerHeight;
       if (story) {
-        var r = story.getBoundingClientRect();
-        var range2 = r.height - window.innerHeight;
-        if (range2 > 200) { story.setAttribute('data-s', String(1 + Math.min(3, Math.floor(clamp(-r.top / range2) * 4)))); }
+        story.style.height = Math.round(Math.max(1800, m.vh * (m.vh < 700 || window.innerWidth <= 860 ? 3.4 : 2.6))) + 'px';
+        m.sTop = story.getBoundingClientRect().top + y0;
+        m.sH = story.offsetHeight;
+      }
+      if (diary) { m.dTop = diary.getBoundingClientRect().top + y0; m.dH = diary.offsetHeight; }
+      m.docH = doc.scrollHeight;
+    };
+
+    // Each write happens only when its value changed.
+    var last = { s: 0, n: -1, bar: -1, mq: 1e9 };
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var y = window.pageYOffset || doc.scrollTop || 0;
+      var h = m.docH - m.vh;
+      if (bar && h > 0) {
+        var p = Math.round(clamp(y / h) * 1000) / 1000;
+        if (p !== last.bar) { last.bar = p; bar.style.transform = 'scaleX(' + p + ')'; }
+      }
+      if (marq) {
+        var x = Math.round((-y * 0.5 - 300) * 2) / 2;
+        if (Math.abs(x - last.mq) >= 0.5) { last.mq = x; marq.style.transform = 'translate3d(' + x + 'px,0,0)'; }
+      }
+      if (story) {
+        var range = m.sH - m.vh;
+        if (range > 200) {
+          var s = 1 + Math.min(3, Math.floor(clamp((y - m.sTop) / range) * 4));
+          if (s !== last.s) { last.s = s; story.setAttribute('data-s', String(s)); }
+        }
       }
       if (diary) {
-        var q = diary.getBoundingClientRect();
-        var n = Math.round(clamp((window.innerHeight * 0.85 - q.top) / (q.height * 0.8)) * 4);
-        dyb.forEach(function (el, i) { el.style.background = n > i ? '#DE7E66' : 'transparent'; });
-        dyt.forEach(function (el, i) { el.style.strokeDashoffset = n > i ? '0' : '26'; });
+        var n = Math.round(clamp((m.vh * 0.85 - (m.dTop - y)) / (m.dH * 0.8)) * 4);
+        if (n !== last.n) {
+          last.n = n;
+          dyb.forEach(function (el, i) { el.style.background = n > i ? '#DE7E66' : 'transparent'; });
+          dyt.forEach(function (el, i) { el.style.strokeDashoffset = n > i ? '0' : '26'; });
+        }
       }
-    }
-    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }, { passive: true });
-    window.setTimeout(update, 60);
+    };
+    var schedule = function () { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } };
+    var remeasure = function () { measure(); schedule(); };
+    measure();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', remeasure);
+    window.addEventListener('orientationchange', remeasure);
+    window.addEventListener('load', remeasure);
+    window.setTimeout(remeasure, 60);
   });
 }());
